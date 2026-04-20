@@ -1,0 +1,705 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#2563eb;--green:#16a34a;--prot:#1e40af;--edu:#14532d}
+.app{display:flex;min-height:740px;font-family:var(--font-sans);font-size:13px;color:var(--color-text-primary);background:var(--color-background-tertiary)}
+.sb{width:192px;background:#0b1a2e;flex-shrink:0;display:flex;flex-direction:column;user-select:none}
+.sb-hd{padding:14px 13px 11px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.sb-logo{font-size:14px;font-weight:500;color:#7dd3fc;letter-spacing:.01em}
+.sb-sub{font-size:9px;color:rgba(255,255,255,0.25);margin-top:2px;letter-spacing:.05em}
+.sb-nav{flex:1;padding:5px 0;overflow-y:auto}
+.sdiv{height:1px;background:rgba(255,255,255,0.05);margin:4px 11px}
+.snav{display:flex;align-items:center;gap:7px;width:100%;padding:8px 13px;background:transparent;border:none;border-left:3px solid transparent;color:rgba(255,255,255,0.4);font-size:12px;cursor:pointer;text-align:left;transition:all .12s}
+.snav:hover{color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.04)}
+.snav.on{background:rgba(125,211,252,0.1);border-left-color:#7dd3fc;color:#e0f2fe;font-weight:500}
+.stag{font-size:8px;font-weight:500;padding:2px 4px;border-radius:3px;margin-left:auto}
+.te{background:rgba(34,197,94,0.15);color:#86efac}
+.tp{background:rgba(96,165,250,0.15);color:#93c5fd}
+.sb-ft{padding:10px 13px;border-top:1px solid rgba(255,255,255,0.05)}
+.sb-recs{font-size:9px;color:rgba(255,255,255,0.2)}
+.main{flex:1;overflow:auto;padding:22px 24px;min-width:0}
+h1{font-size:17px;font-weight:500;margin-bottom:3px}
+.lede{font-size:11px;color:var(--color-text-secondary);margin-bottom:16px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:18px}
+.sc{background:var(--color-background-secondary);border-radius:8px;padding:12px;text-align:center;position:relative}
+.sl{font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.sv{font-size:22px;font-weight:500;line-height:1}
+.ss{font-size:10px;color:var(--color-text-secondary);margin-top:3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:10px;padding:14px}
+.ch{font-size:11px;font-weight:500;margin-bottom:10px;padding-bottom:7px;border-bottom:.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.pr{margin-bottom:8px}
+.pb-row{display:flex;justify-content:space-between;margin-bottom:3px;font-size:10px}
+.pb-label{font-weight:500}
+.pb-nums{color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.bj{padding:1px 5px;border-radius:5px;font-size:9px;font-weight:500;margin-left:4px}
+.ok{background:var(--color-background-success);color:var(--color-text-success)}
+.wn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.er{background:var(--color-background-danger);color:var(--color-text-danger)}
+.pb-track{height:4px;background:var(--color-background-secondary);border-radius:2px;overflow:hidden;margin-top:3px}
+.pb-fill{height:100%;border-radius:2px;transition:width .3s}
+.tb{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.tb input[type=text]{padding:7px 10px;font-size:12px;width:170px}
+.tbr{display:flex;gap:8px;flex-wrap:wrap}
+.ba{padding:7px 14px;font-size:12px;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:500}
+.bu{padding:7px 14px;font-size:12px;color:var(--color-text-primary);background:var(--color-background-secondary);border:.5px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;font-weight:500}
+.bx{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+thead tr{background:var(--color-background-secondary)}
+th{padding:8px 10px;text-align:left;font-weight:500;color:var(--color-text-secondary);border-bottom:.5px solid var(--color-border-tertiary);white-space:nowrap;overflow:hidden}
+td{padding:7px 10px;border-bottom:.5px solid var(--color-border-tertiary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-primary)}
+.tm{color:var(--color-text-secondary)}
+.ta{text-align:right;white-space:nowrap}
+.be{font-size:10px;background:none;border:none;cursor:pointer;font-weight:500;margin-right:5px}
+.bd{font-size:10px;color:var(--color-text-danger);background:none;border:none;cursor:pointer}
+.emp{padding:36px;text-align:center;color:var(--color-text-secondary);font-size:12px}
+.fp{border-radius:10px;padding:16px;margin-bottom:14px;background:var(--color-background-primary)}
+.fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:.5px solid var(--color-border-tertiary);font-size:13px;font-weight:500}
+.fc{background:none;border:none;cursor:pointer;font-size:20px;color:var(--color-text-secondary);line-height:1;padding:0 4px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+.fi label{display:block;font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;font-weight:500}
+.fi input,.fi select{width:100%;font-size:12px}
+.fa{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.bs{padding:8px 18px;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:500;font-size:12px}
+.bc{padding:8px 18px;font-size:12px;cursor:pointer}
+.pg{display:flex;justify-content:center;align-items:center;gap:8px;padding:9px;border-top:.5px solid var(--color-border-tertiary)}
+.pg button{padding:3px 10px;font-size:11px;cursor:pointer}
+.pg span{font-size:11px;color:var(--color-text-secondary)}
+.up-box{background:var(--color-background-secondary);border:1.5px dashed var(--color-border-secondary);border-radius:10px;padding:14px;margin-bottom:14px}
+.up-t{font-size:12px;font-weight:500;margin-bottom:4px}
+.up-s{font-size:11px;color:var(--color-text-secondary);margin-bottom:10px}
+.up-res{margin-top:10px;font-size:11px;padding:8px 12px;background:var(--color-background-primary);border-radius:8px;border:.5px solid var(--color-border-tertiary)}
+.imp-btn{padding:7px 14px;font-size:12px;font-weight:500;background:#0369a1;color:#fff;border:none;border-radius:8px;cursor:pointer;margin-top:8px}
+.dup-warn{margin-top:6px;font-size:10px;padding:6px 10px;background:var(--color-background-warning);border-radius:6px;color:var(--color-text-warning)}
+.ai-panel{background:var(--color-background-secondary);border:.5px solid var(--color-border-secondary);border-radius:10px;padding:14px;margin-top:14px}
+.ai-head{font-size:12px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ai-badge{font-size:9px;padding:2px 6px;border-radius:4px;background:var(--color-background-info);color:var(--color-text-info);font-weight:500}
+.ai-out{font-size:12px;color:var(--color-text-primary);line-height:1.6;min-height:40px;white-space:pre-wrap}
+.ai-btn{padding:6px 14px;font-size:11px;font-weight:500;background:var(--blue);color:#fff;border:none;border-radius:7px;cursor:pointer;margin-right:6px;margin-top:8px}
+.ai-btn:disabled{opacity:.5;cursor:not-allowed}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.alert-box{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:12px;display:flex;align-items:flex-start;gap:8px}
+.alert-info{background:var(--color-background-info);color:var(--color-text-info)}
+.alert-warn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.alert-ok{background:var(--color-background-success);color:var(--color-text-success)}
+.exp-btns{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mk{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:10px;padding:12px}
+.mh{font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px}
+.mr{display:flex;justify-content:space-between;font-size:11px;padding:2px 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.qual-bar{height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;margin-top:8px}
+.qual-fill{height:100%;border-radius:3px;background:#22c55e}
+.trend-row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:.5px solid var(--color-border-tertiary);font-size:11px}
+.trend-label{flex:1;color:var(--color-text-secondary)}
+.trend-bar-wrap{width:80px;height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.trend-bar-fill{height:100%;border-radius:3px}
+.mode-tabs{display:flex;gap:6px;margin-bottom:14px}
+.mtab{padding:6px 12px;font-size:11px;font-weight:500;border-radius:7px;cursor:pointer;border:.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary)}
+.mtab.on{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-bottom:14px}
+.mf label{display:block;font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;font-weight:500}
+.mf input,.mf select{width:100%;font-size:12px}
+.ng{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:10px}
+.ng label{display:block;font-size:10px;color:var(--color-text-secondary);margin-bottom:4px;font-weight:500}
+.ng textarea{width:100%;font-size:11px;padding:7px 9px;border:.5px solid var(--color-border-secondary);border-radius:8px;resize:vertical;background:var(--color-background-secondary);color:var(--color-text-primary);box-sizing:border-box}
+.rf{padding:7px 12px;background:var(--color-background-secondary);border-radius:8px;font-size:10px;color:var(--color-text-secondary);display:flex;justify-content:space-between;margin-top:12px}
+</style>
+
+<div class="app">
+<div class="sb">
+  <div class="sb-hd">
+    <div class="sb-logo">Taraqee MIS</div>
+    <div class="sb-sub">ECHO &middot; IRC &middot; Balochistan</div>
+  </div>
+  <div class="sb-nav" id="nav"></div>
+  <div class="sb-ft"><div class="sb-recs" id="sbRecs">Loading...</div></div>
+</div>
+<div class="main" id="main"><div style="padding:20px;color:var(--color-text-secondary)">Initialising...</div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+var TGT={outreach:16600,wgss:2400,dignity:2400,cbpc:680,menBoys:3300,cm:1700,cpRef:480,refWS:133,gbvCM:1560,helpdesk:9825,legal:4760,seminar:13100,pss:560,alp:2240,formal:8480,teachers:179,pssEdu:1400,care:19000};
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DISTS=["Chaman","Killa Abdullah","Pishin"];
+var SKEY="tmis_v6";
+var DB={beneficiaries:[],alp:[],cbpc:[],dignity:[],girlsShine:[],outreach:[],formal:[],training:[]};
+var ST={page:"dashboard",showForm:false,editIdx:null,search:{},pg:{},upResult:{},viewTab:{}};
+
+var MODS={
+  beneficiaries:{title:"Beneficiary Registry",color:"#334155",tag:null,fields:[
+    {k:"benId",l:"Beneficiary ID",p:"BEN-0001"},{k:"name",l:"Full Name"},{k:"fatherName",l:"Father/Husband Name"},
+    {k:"gender",l:"Gender",opts:["Male","Female"]},{k:"dob",l:"Date of Birth",t:"date"},
+    {k:"nationality",l:"Nationality",opts:["Refugee","Host"]},{k:"district",l:"District",opts:DISTS},
+    {k:"uc",l:"UC"},{k:"village",l:"Village"},{k:"cnic",l:"CNIC/POR"},{k:"contact",l:"Contact"},
+    {k:"disability",l:"Disability",opts:["No","Yes"]},{k:"programmes",l:"Enrolled Programmes",p:"ALP, DK..."}
+  ]},
+  alp:{title:"ALP Database",color:"#15803d",tag:"edu",fields:[
+    {k:"benId",l:"Beneficiary ID",p:"BEN-0001"},{k:"name",l:"Student Name"},
+    {k:"gender",l:"Gender",opts:["Boy","Girl"]},{k:"nationality",l:"Nationality",opts:["Refugee","Host"]},
+    {k:"district",l:"District",opts:DISTS},{k:"uc",l:"UC"},{k:"village",l:"Village"},
+    {k:"alpName",l:"ALP Name"},{k:"alpCode",l:"ALP Code",p:"ECHO-CHALP13"},{k:"clientCode",l:"Client Code"},
+    {k:"age",l:"Age",t:"number"},{k:"transStatus",l:"Transition Status",opts:["Package A","Package B","Package C","Transitioned","Dropout"]},
+    {k:"enrollStatus",l:"Enrollment Status",opts:["Active","Dropout","Transitioned","Completed"]},
+    {k:"language",l:"Language",opts:["Pashto","Dari","Urdu","Balochi","Other"]},
+    {k:"disability",l:"Disability",opts:["No","Yes"]},{k:"fatherCNIC",l:"Father CNIC/POR"},
+    {k:"guardianContact",l:"Guardian Contact"},{k:"distanceKm",l:"Distance (KM)"},
+    {k:"dropClass",l:"Dropout Class"},{k:"dropSchool",l:"Dropout School"},
+    {k:"remarks",l:"Remarks"},{k:"month",l:"Month",opts:MONTHS},{k:"year",l:"Year",p:"2025"}
+  ]},
+  cbpc:{title:"CBPC Database",color:"#1d4ed8",tag:"prot",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Name"},
+    {k:"gender",l:"Gender",opts:["Male","Female"]},{k:"age",l:"Age",t:"number"},
+    {k:"residStatus",l:"Residential Status",opts:["Refugee","Host"]},{k:"district",l:"District",opts:DISTS},
+    {k:"uc",l:"UC"},{k:"hubName",l:"HUB/WGSS Name"},
+    {k:"designation",l:"Designation",opts:["Chairperson","Secretary","Treasurer","Member","Focal Point","President"]},
+    {k:"cnic",l:"CNIC"},{k:"contact",l:"Contact"},{k:"qualification",l:"Qualification"},
+    {k:"cpGbvExp",l:"CP/GBV Experience",opts:["Yes","No"]},
+    {k:"marital",l:"Marital Status",opts:["Married","Unmarried","Widow","Divorced"]},
+    {k:"occupation",l:"Occupation"},{k:"month",l:"Month",opts:MONTHS}
+  ]},
+  dignity:{title:"Dignity Kits",color:"#0369a1",tag:"prot",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Client Name"},
+    {k:"gender",l:"Gender",opts:["Female","Male"]},{k:"age",l:"Age",t:"number"},
+    {k:"residStatus",l:"Residential Status",opts:["Refugee","Host"]},{k:"district",l:"District",opts:DISTS},
+    {k:"uc",l:"UC"},{k:"village",l:"Village/Safe Space"},{k:"facilitator",l:"Facilitator"},
+    {k:"distDate",l:"Distribution Date",t:"date"},{k:"cnic",l:"CNIC/POR"},
+    {k:"kitsRcvd",l:"Kits Received",opts:["Yes","No"]},{k:"mhmOri",l:"MHM Orientation",opts:["Yes","No"]},
+    {k:"disability",l:"Disability",opts:["No","Yes"]},{k:"month",l:"Month",opts:MONTHS}
+  ]},
+  girlsShine:{title:"Girls Shine (WGSS)",color:"#7c3aed",tag:"prot",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Name"},
+    {k:"nationality",l:"Nationality",opts:["Refugee","Host"]},{k:"age",l:"Age",t:"number"},
+    {k:"district",l:"District",opts:DISTS},{k:"uc",l:"UC"},{k:"village",l:"Village/Safe Space"},
+    {k:"fatherName",l:"Father/Husband Name"},{k:"cnic",l:"CNIC/POR"},{k:"contact",l:"Contact"},
+    {k:"phase",l:"Phase",opts:["1st Phase","2nd Phase","3rd Phase"]},
+    {k:"sessionDate",l:"Session Date",t:"date"},{k:"month",l:"Month",opts:MONTHS}
+  ]},
+  outreach:{title:"Outreach & Case Management",color:"#0284c7",tag:"prot",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Name"},
+    {k:"gender",l:"Gender",opts:["Male","Female"]},{k:"age",l:"Age",t:"number"},
+    {k:"nationality",l:"Nationality",opts:["Refugee","Host"]},{k:"district",l:"District",opts:DISTS},
+    {k:"uc",l:"UC"},{k:"village",l:"Village"},
+    {k:"actType",l:"Activity Type",opts:["Outreach","Case Management (Protection)","Case Management (GBV)","CP Referral","PSS Group (PM+)","Info Helpdesk","Legal Information","Legal Counselling","Info Seminar","Referral Workshop","Men & Boys Hub","Cash for Protection"]},
+    {k:"serviceDate",l:"Service Date",t:"date"},{k:"caseRef",l:"Case Reference #"},
+    {k:"refService",l:"Referral Service"},{k:"outcome",l:"Outcome",opts:["Ongoing","Closed","Referred","Pending"]},
+    {k:"month",l:"Month",opts:MONTHS}
+  ]},
+  formal:{title:"Formal School Enrollment",color:"#059669",tag:"edu",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Student Name"},
+    {k:"gender",l:"Gender",opts:["Boy","Girl"]},{k:"nationality",l:"Nationality",opts:["Refugee","Host"]},
+    {k:"age",l:"Age",t:"number"},{k:"district",l:"District",opts:DISTS},
+    {k:"uc",l:"UC"},{k:"schoolName",l:"School Name"},
+    {k:"schoolType",l:"School Type",opts:["GBPS","GGPS","GBMS","GGMS","Private","Community"]},
+    {k:"classEnrolled",l:"Class Enrolled"},{k:"enrollDate",l:"Enrollment Date",t:"date"},
+    {k:"ptsmcActive",l:"PTSMC Active",opts:["Yes","No"]},{k:"sipDev",l:"SIP Developed",opts:["Yes","No"]},
+    {k:"fatherCNIC",l:"Father CNIC/POR"},{k:"month",l:"Month",opts:MONTHS}
+  ]},
+  training:{title:"Teacher Training & PSS",color:"#16a34a",tag:"edu",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Name"},
+    {k:"gender",l:"Gender",opts:["Male","Female"]},{k:"district",l:"District",opts:DISTS},
+    {k:"designation",l:"Designation"},
+    {k:"actType",l:"Activity Type",opts:["Teacher Training","Head Teacher Training","Education Manager Training","PSS (Student)","PSS (Teacher)","PSS (Staff)","Caregiver Mobilization","Enrollment Campaign"]},
+    {k:"schoolLoc",l:"School/Location"},{k:"trainingDate",l:"Training Date",t:"date"},
+    {k:"duration",l:"Duration (Days)",t:"number"},{k:"month",l:"Month",opts:MONTHS}
+  ]}
+};
+
+var NAV=[
+  {id:"dashboard",l:"Dashboard"},{id:"analytics",l:"AI Analytics"},
+  {id:"beneficiaries",l:"Beneficiaries"},null,
+  {id:"alp",l:"ALP Database",tag:"edu"},{id:"formal",l:"Formal Schools",tag:"edu"},
+  {id:"training",l:"Training & PSS",tag:"edu"},null,
+  {id:"cbpc",l:"CBPC Members",tag:"prot"},{id:"dignity",l:"Dignity Kits",tag:"prot"},
+  {id:"girlsShine",l:"Girls Shine",tag:"prot"},{id:"outreach",l:"Outreach & CM",tag:"prot"},
+  null,{id:"report",l:"Monthly Report"}
+];
+
+async function loadDB(){try{var r=await window.storage.get(SKEY);if(r&&r.value){var d=JSON.parse(r.value);Object.keys(DB).forEach(function(k){if(d[k])DB[k]=d[k];});}}catch(e){}}
+async function saveDB(){try{await window.storage.set(SKEY,JSON.stringify(DB));}catch(e){}}
+
+function ci(s){return(s||"").toString().toLowerCase().trim();}
+function cnt(arr,k,v){return arr.filter(function(r){return ci(r[k])===ci(v);}).length;}
+function cntMany(arr,k,vs){return arr.filter(function(r){return vs.map(ci).indexOf(ci(r[k]))>=0;}).length;}
+function totalRecs(){return Object.values(DB).reduce(function(s,a){return s+a.length;},0);}
+
+function calcInd(){
+  var o=DB.outreach;
+  return{
+    outreach:cnt(o,"actType","Outreach"),wgss:DB.girlsShine.length,dignity:DB.dignity.length,cbpc:DB.cbpc.length,
+    menBoys:cnt(o,"actType","Men & Boys Hub"),
+    cm:cntMany(o,"actType",["Case Management (Protection)","Cash for Protection"]),
+    cpRef:cnt(o,"actType","CP Referral"),refWS:cnt(o,"actType","Referral Workshop"),
+    gbvCM:cnt(o,"actType","Case Management (GBV)"),helpdesk:cnt(o,"actType","Info Helpdesk"),
+    legal:cntMany(o,"actType",["Legal Information","Legal Counselling"]),
+    seminar:cnt(o,"actType","Info Seminar"),pss:cnt(o,"actType","PSS Group (PM+)"),
+    alp:DB.alp.filter(function(r){return r.enrollStatus==="Active";}).length,
+    girls:DB.alp.filter(function(r){return r.gender==="Girl"&&r.enrollStatus==="Active";}).length,
+    formal:DB.formal.length,
+    teachers:cntMany(DB.training,"actType",["Teacher Training","Head Teacher Training","Education Manager Training"]),
+    pssEdu:cntMany(DB.training,"actType",["PSS (Student)","PSS (Teacher)","PSS (Staff)"]),
+    care:cnt(DB.training,"actType","Caregiver Mobilization")
+  };
+}
+
+function dataQuality(mod){
+  var recs=DB[mod]; if(!recs.length)return 100;
+  var def=MODS[mod]; var req=def.fields.slice(0,4);
+  var filled=0,total=recs.length*req.length;
+  recs.forEach(function(r){req.forEach(function(f){if(r[f.k]&&r[f.k].toString().trim())filled++;});});
+  return Math.round(filled/total*100);
+}
+
+function findDups(mod){
+  var recs=DB[mod];var dups=[];var seen={};
+  recs.forEach(function(r,i){
+    var key=[ci(r.name||""),ci(r.cnic||""),ci(r.district||"")].join("|");
+    if(key.replace(/\|/g,"").length<3)return;
+    if(seen[key]!==undefined)dups.push({i:i,j:seen[key]});
+    else seen[key]=i;
+  });
+  return dups;
+}
+
+function pb(label,cur,tgt,color){
+  var pct=tgt>0?Math.min(100,Math.round(cur/tgt*100)):0;
+  var bc=pct>=80?"ok":pct>=40?"wn":"er";
+  return'<div class="pr"><div class="pb-row"><span class="pb-label">'+label+'</span><span class="pb-nums">'+cur.toLocaleString()+"/"+tgt.toLocaleString()+'<span class="bj '+bc+'">'+pct+'%</span></span></div><div class="pb-track"><div class="pb-fill" style="width:'+pct+'%;background:'+color+'"></div></div></div>';
+}
+
+function dashHTML(){
+  var I=calcInd();
+  var tot=totalRecs();
+  var gpct=I.alp>0?Math.round(I.girls/I.alp*100):0;
+  var rAlp=DB.alp.filter(function(r){return r.nationality==="Refugee"&&r.enrollStatus==="Active";}).length;
+  var hAlp=DB.alp.filter(function(r){return r.nationality==="Host"&&r.enrollStatus==="Active";}).length;
+  var drop=DB.alp.filter(function(r){return r.enrollStatus==="Dropout";}).length;
+  var allPct=Object.keys(TGT).reduce(function(s,k){return s+(I[k]||0);},0)/Object.values(TGT).reduce(function(s,v){return s+v;},0)*100;
+  return'<h1>Programme dashboard</h1><p class="lede">Building Resilience of Afghan Refugees &amp; Host Communities &middot; Balochistan Province &middot; ECHO &middot; IRC</p>'+
+  '<div class="stats-grid">'+
+  statCard("Total records",tot.toLocaleString(),"","#7dd3fc")+
+  statCard("ALP active",I.alp,"/"+TGT.alp.toLocaleString(),"#86efac")+
+  statCard("Formal enrolled",I.formal,"/"+TGT.formal.toLocaleString(),"#86efac")+
+  statCard("Protection served",(I.outreach+I.wgss+I.dignity+I.cbpc).toLocaleString(),"","#93c5fd")+
+  statCard("Overall progress",Math.round(allPct)+"%","of targets","#fbbf24")+
+  statCard("% Girls (ALP)",gpct+"%","target 50%","#f9a8d4")+
+  '</div>'+
+  '<div class="g2">'+
+  '<div class="card"><div class="ch"><div class="dot" style="background:#60a5fa"></div>Protection indicators</div>'+
+  pb("Outreach activities",I.outreach,TGT.outreach,"#3b82f6")+
+  pb("Women & Girls Safe Spaces",I.wgss,TGT.wgss,"#8b5cf6")+
+  pb("Dignity kits",I.dignity,TGT.dignity,"#06b6d4")+
+  pb("CBPC members",I.cbpc,TGT.cbpc,"#0ea5e9")+
+  pb("Men & Boys hubs",I.menBoys,TGT.menBoys,"#2dd4bf")+
+  pb("Case management (PCM)",I.cm,TGT.cm,"#6366f1")+
+  pb("Case management (GBV)",I.gbvCM,TGT.gbvCM,"#a78bfa")+
+  pb("CP referrals",I.cpRef,TGT.cpRef,"#c084fc")+
+  pb("PSS Group (PM+)",I.pss,TGT.pss,"#818cf8")+
+  pb("Info helpdesk",I.helpdesk,TGT.helpdesk,"#38bdf8")+
+  pb("Legal information",I.legal,TGT.legal,"#22d3ee")+
+  pb("Info seminars",I.seminar,TGT.seminar,"#34d399")+
+  pb("Referral workshops",I.refWS,TGT.refWS,"#4ade80")+'</div>'+
+  '<div style="display:flex;flex-direction:column;gap:12px">'+
+  '<div class="card"><div class="ch"><div class="dot" style="background:#22c55e"></div>Education indicators</div>'+
+  pb("ALP enrollment",I.alp,TGT.alp,"#22c55e")+
+  pb("Formal school enrollment",I.formal,TGT.formal,"#16a34a")+
+  pb("Teachers trained",I.teachers,TGT.teachers,"#4ade80")+
+  pb("PSS recipients",I.pssEdu,TGT.pssEdu,"#86efac")+
+  pb("Caregivers mobilized",I.care,TGT.care,"#a3e635")+'</div>'+
+  '<div class="mini-grid">'+
+  '<div class="mk"><div class="mh">ALP by district</div>'+DISTS.map(function(d){var n=DB.alp.filter(function(r){return r.district===d&&r.enrollStatus==="Active";}).length;return'<div class="mr"><span style="color:var(--color-text-secondary)">'+d+'</span><span style="font-weight:500">'+n+'</span></div>';}).join("")+'</div>'+
+  '<div class="mk"><div class="mh">ALP breakdown</div>'+
+  '<div class="mr"><span style="color:var(--color-text-secondary)">% Girls</span><span style="font-weight:500;color:#f9a8d4">'+gpct+'%</span></div>'+
+  '<div class="mr"><span style="color:var(--color-text-secondary)">Refugee</span><span style="font-weight:500;color:#93c5fd">'+rAlp+'</span></div>'+
+  '<div class="mr"><span style="color:var(--color-text-secondary)">Host</span><span style="font-weight:500;color:#86efac">'+hAlp+'</span></div>'+
+  '<div class="mr"><span style="color:var(--color-text-secondary)">Dropout</span><span style="font-weight:500;color:var(--color-text-danger)">'+drop+'</span></div>'+
+  '</div></div></div></div>';
+}
+
+function statCard(l,v,sub,color){
+  return'<div class="sc"><div class="sl">'+l+'</div><div class="sv" style="color:'+color+'">'+v+'</div>'+(sub?'<div class="ss">'+sub+'</div>':'')+'</div>';
+}
+
+function analyticsHTML(){
+  var I=calcInd();
+  var dqScores=Object.keys(MODS).map(function(m){return{mod:m,title:MODS[m].title,q:dataQuality(m),n:DB[m].length};});
+  var dupWarnings=Object.keys(MODS).filter(function(m){return findDups(m).length>0;}).map(function(m){return findDups(m).length+" possible duplicates in "+MODS[m].title;});
+  var missing=[];
+  Object.keys(TGT).forEach(function(k){var v=I[k]||0;if(TGT[k]>0&&v/TGT[k]<0.1&&v===0)missing.push(k);});
+
+  return'<h1>AI Analytics</h1><p class="lede">Data quality, duplicate detection, and AI-powered insights &middot; Powered by Claude AI</p>'+
+  (dupWarnings.length?'<div class="alert-box alert-warn"><span>Possible duplicates detected in: '+dupWarnings.join("; ")+'</span></div>':'<div class="alert-box alert-ok"><span>No duplicate records detected across all modules.</span></div>')+
+  '<div class="g2" style="margin-bottom:14px">'+
+  '<div class="card"><div class="ch"><div class="dot" style="background:#60a5fa"></div>Data quality by module</div>'+
+  dqScores.map(function(d){
+    var col=d.q>=80?"#22c55e":d.q>=50?"#eab308":"#ef4444";
+    return'<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="font-weight:500">'+d.title+'</span><span style="color:var(--color-text-secondary)">'+d.n+' records &middot; <span style="color:'+col+'">'+d.q+'%</span></span></div><div class="qual-bar"><div class="qual-fill" style="width:'+d.q+'%;background:'+col+'"></div></div></div>';
+  }).join("")+'</div>'+
+  '<div class="card"><div class="ch"><div class="dot" style="background:#f59e0b"></div>Indicator progress ranking</div>'+
+  Object.keys(TGT).sort(function(a,b){return(I[b]||0)/TGT[b]-(I[a]||0)/TGT[a];}).map(function(k){
+    var v=I[k]||0;var pct=Math.min(100,Math.round(v/TGT[k]*100));
+    var col=pct>=80?"#22c55e":pct>=40?"#eab308":"#ef4444";
+    return'<div class="trend-row"><span class="trend-label">'+k+'</span><div class="trend-bar-wrap"><div class="trend-bar-fill" style="width:'+pct+'%;background:'+col+'"></div></div><span style="font-size:10px;font-weight:500;min-width:28px;text-align:right;color:'+col+'">'+pct+'%</span></div>';
+  }).join("")+'</div></div>'+
+  '<div class="ai-panel">'+
+  '<div class="ai-head"><span class="ai-badge">AI</span>Intelligent analysis &mdash; ask Claude to analyse your data</div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">'+
+  ['Generate monthly narrative','Identify data gaps','Duplicate check report','IRC reporting summary','Recommendations for IRC'].map(function(q){return'<button class="ai-btn" onclick="runAI(this,\''+q+'\')">'+q+'</button>';}).join("")+
+  '</div>'+
+  '<div class="ai-out" id="aiOut" style="color:var(--color-text-secondary);font-size:11px">Click a button above to get AI-powered insights about your project data.</div></div>';
+}
+
+async function runAI(btn,query){
+  var out=document.getElementById("aiOut");
+  if(!out)return;
+  btn.disabled=true;
+  out.innerHTML='<span class="spin"></span>Analysing your data with Claude AI...';
+  var I=calcInd();
+  var summary={
+    totalRecords:totalRecs(),
+    indicators:I,
+    targets:TGT,
+    modules:Object.keys(DB).map(function(m){return{module:m,count:DB[m].length,quality:dataQuality(m)};})
+  };
+  var prompt="You are an MIS analyst for Taraqee Foundation, an NGO implementing the ECHO-funded 'Building Resilience of Afghan Refugees and Host Communities through Integrated Protection, Health and Education Assistance in Balochistan Province' project in Pakistan (sub-implementing to IRC). Here is the current project data:\n\n"+JSON.stringify(summary,null,2)+"\n\nRequest: "+query+"\n\nProvide a concise, professional response. Use numbers from the data. Be direct and practical.";
+  try{
+    var resp=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:1000,
+        messages:[{role:"user",content:prompt}]
+      })
+    });
+    var data=await resp.json();
+    var text=(data.content&&data.content[0]&&data.content[0].text)||"No response received.";
+    out.innerHTML=text;
+  }catch(e){out.innerHTML='<span style="color:var(--color-text-danger)">AI request failed: '+e.message+'</span>';}
+  btn.disabled=false;
+}
+
+function fieldEl(f,val){
+  val=(val||"").toString();
+  if(f.opts){
+    var ops=f.opts.map(function(o){return'<option value="'+o+'"'+(val===o?" selected":"")+'>'+o+'</option>';}).join("");
+    return'<div class="fi"><label>'+f.l+'</label><select data-k="'+f.k+'"><option value="">Select...</option>'+ops+'</select></div>';
+  }
+  return'<div class="fi"><label>'+f.l+'</label><input type="'+(f.t||"text")+'" data-k="'+f.k+'" value="'+val.replace(/"/g,"&quot;")+'" placeholder="'+(f.p||"")+'"></div>';
+}
+
+function getFormVals(container){
+  var rec={};
+  container.querySelectorAll("[data-k]").forEach(function(el){rec[el.getAttribute("data-k")]=el.value;});
+  return rec;
+}
+
+function nextBenId(){
+  var all=[];
+  Object.values(DB).forEach(function(arr){arr.forEach(function(r){if(r.benId&&r.benId.match(/BEN-(\d+)/i)){all.push(parseInt(r.benId.replace(/BEN-/i,"")));}});});
+  var max=all.length?Math.max.apply(null,all):0;
+  return"BEN-"+(max+1).toString().padStart(4,"0");
+}
+
+function modHTML(mod){
+  var def=MODS[mod]; var recs=DB[mod];
+  var srch=ci(ST.search[mod]||"");
+  var filtered=srch?recs.filter(function(r){return Object.values(r).some(function(v){return ci(v).indexOf(srch)>=0;});}):recs;
+  var PER=15,pg=ST.pg[mod]||0;
+  var pages=Math.max(1,Math.ceil(filtered.length/PER));
+  if(pg>=pages)pg=0;
+  var visible=filtered.slice(pg*PER,pg*PER+PER);
+  var tf=def.fields.slice(0,5);
+  var dups=findDups(mod);
+  var dq=dataQuality(mod);
+
+  var formHTML="";
+  if(ST.showForm){
+    var isEdit=ST.editIdx!==null;
+    var rec=isEdit?recs[ST.editIdx]:{};
+    var autoId=(!isEdit&&mod==="beneficiaries")?nextBenId():(rec.benId||"");
+    if(!isEdit&&def.fields[0]&&def.fields[0].k==="benId")rec={benId:autoId};
+    formHTML='<div class="fp" id="formPanel" style="border:1.5px solid '+def.color+'">'+
+      '<div class="fh">'+(isEdit?"Edit record":"New record — ID auto-assigned")+'<button class="fc" id="btnCancel">&#xd7;</button></div>'+
+      '<div class="fg" id="formFields">'+def.fields.map(function(f){return fieldEl(f,rec[f.k]||"");}).join("")+'</div>'+
+      '<div class="fa"><button class="bs" id="btnSave" style="background:'+def.color+'">'+(isEdit?"Update record":"Save record")+'</button>'+
+      '<button class="bc" id="btnCancel2">Cancel</button>'+
+      '<span id="saveMsg" style="font-size:11px;color:var(--color-text-secondary)"></span></div></div>';
+  }
+
+  var tblHTML="";
+  if(!filtered.length){
+    tblHTML='<div class="emp">'+(srch?"No records match your search.":"No records yet. Click + Add or upload an Excel file.")+'</div>';
+  }else{
+    tblHTML='<div style="overflow-x:auto"><table>'+
+      '<thead><tr><th style="width:28px">#</th>'+
+      tf.map(function(f){return'<th>'+f.l+'</th>';}).join("")+
+      '<th style="width:76px;text-align:right">Actions</th></tr></thead>'+
+      '<tbody>'+visible.map(function(r,i){
+        var gi=recs.indexOf(r);
+        var isDup=dups.some(function(d){return d.i===gi||d.j===gi;});
+        return'<tr style="'+(isDup?"background:var(--color-background-warning)":"")+'">'+'<td class="tm">'+(pg*PER+i+1)+'</td>'+
+        tf.map(function(f){var v=r[f.k]||"";return'<td title="'+v.toString().replace(/"/g,"")+'">'+((v.toString())||'<span class="tm">—</span>')+'</td>';}).join("")+
+        '<td class="ta"><button class="be" data-edit="'+gi+'" style="color:'+def.color+'">Edit</button><button class="bd" data-del="'+gi+'">Del</button></td></tr>';
+      }).join("")+'</tbody></table></div>'+
+      (pages>1?'<div class="pg"><button id="pgPrev">&#8249;</button><span>Page '+(pg+1)+" / "+pages+' &middot; '+filtered.length+' records</span><button id="pgNext">&#8250;</button></div>':"");
+  }
+
+  return'<h1>'+def.title+'</h1>'+
+  '<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">'+
+  '<span class="lede" style="margin:0">'+recs.length+' records</span>'+
+  '<span class="bj '+(dq>=80?"ok":dq>=50?"wn":"er")+'" style="font-size:10px">Data quality: '+dq+'%</span>'+
+  (dups.length?'<span class="bj er">'+dups.length+' duplicate(s) detected</span>':'')+
+  '</div>'+
+  '<div class="up-box"><div class="up-t">Upload from Excel / CSV</div>'+
+  '<div class="up-s">Headers are auto-matched to fields. Supports .xlsx, .xls, .csv</div>'+
+  '<div style="display:flex;gap:8px;align-items:center"><input type="file" id="xlsxFile" accept=".xlsx,.xls,.csv" style="display:none">'+
+  '<button class="ba" id="btnUpload" style="background:#0369a1">Choose file</button>'+
+  '<button class="ba" id="btnExport" style="background:#374151">Export CSV</button></div>'+
+  '<div id="upResult">'+(ST.upResult[mod]||"")+'</div></div>'+
+  '<div class="tb">'+
+  '<input type="text" id="searchBox" placeholder="Search records..." value="'+(ST.search[mod]||"")+'">'+
+  '<div class="tbr">'+
+  (dups.length?'<button class="bu" id="btnDedupe">Clear duplicates ('+dups.length+')</button>':'')+
+  '<button class="ba" id="btnAdd" style="background:'+def.color+'">+ Add record</button>'+
+  '</div></div>'+
+  formHTML+
+  '<div class="bx">'+tblHTML+'</div>';
+}
+
+function reportHTML(){
+  var I=calcInd();var tot=totalRecs();
+  var rows=[
+    {s:"PROTECTION",l:"# Outreach activities",a:"Outreach Activities",t:TGT.outreach,v:I.outreach},
+    {s:"",l:"# WGSS (Girls Shine)",a:"Women & Girls Safe Spaces",t:TGT.wgss,v:I.wgss},
+    {s:"",l:"# Dignity kits distributed",a:"Dignity Kit Distribution",t:TGT.dignity,v:I.dignity},
+    {s:"",l:"# CBPC members",a:"Community Committees",t:TGT.cbpc,v:I.cbpc},
+    {s:"",l:"# Men & Boys hubs",a:"Men & Boys Protection Hubs",t:TGT.menBoys,v:I.menBoys},
+    {s:"",l:"# Case management (PCM)",a:"PCM + CP/GBV + Cash",t:TGT.cm,v:I.cm},
+    {s:"",l:"# Case management (GBV)",a:"GBV Case Management",t:TGT.gbvCM,v:I.gbvCM},
+    {s:"",l:"# CP referrals",a:"CP Identification & Referral",t:TGT.cpRef,v:I.cpRef},
+    {s:"",l:"# Referral workshops",a:"Referral Mechanism Workshops",t:TGT.refWS,v:I.refWS},
+    {s:"",l:"# PSS Group (PM+)",a:"Focused PSS for Adults",t:TGT.pss,v:I.pss},
+    {s:"",l:"# Info helpdesk",a:"Information Helpdesk",t:TGT.helpdesk,v:I.helpdesk},
+    {s:"",l:"# Legal information",a:"Legal Info & Counselling",t:TGT.legal,v:I.legal},
+    {s:"",l:"# Information seminars",a:"Information Seminars",t:TGT.seminar,v:I.seminar},
+    {s:"EDUCATION",l:"# ALP enrollment",a:"ALP Centers (non-formal)",t:TGT.alp,v:I.alp},
+    {s:"",l:"# Formal school enrollment",a:"Enrollment Campaigns",t:TGT.formal,v:I.formal},
+    {s:"",l:"# Teachers trained",a:"Teacher / Manager Training",t:TGT.teachers,v:I.teachers},
+    {s:"",l:"# PSS recipients",a:"PSS Sessions",t:TGT.pssEdu,v:I.pssEdu},
+    {s:"",l:"# Caregivers mobilized",a:"Community Mobilization",t:TGT.care,v:I.care}
+  ];
+  return'<h1>Monthly progress report</h1><p class="lede">For submission to IRC &middot; Project EC-559 &middot; ECHO</p>'+
+  '<div class="card" style="margin-bottom:14px"><div class="rg">'+
+  '<div class="mf"><label>Implementing partner</label><div style="font-size:12px;font-weight:500;padding:7px 0">Taraqee Foundation</div></div>'+
+  '<div class="mf"><label>Reporting period</label><div style="display:flex;gap:5px"><select style="flex:1;font-size:12px">'+MONTHS.map(function(m){return'<option>'+(m)+'</option>';}).join("")+'</select><input type="text" value="'+new Date().getFullYear()+'" style="width:52px;font-size:12px"></div></div>'+
+  '<div class="mf"><label>Prepared by</label><input type="text" placeholder="MIS Officer name" style="font-size:12px;width:100%"></div>'+
+  '<div class="mf"><label>Report date</label><div style="font-size:12px;padding:7px 0;color:var(--color-text-secondary)">'+new Date().toLocaleDateString("en-PK",{day:"numeric",month:"long",year:"numeric"})+'</div></div>'+
+  '</div></div>'+
+  '<div class="bx" style="margin-bottom:14px"><div style="overflow-x:auto"><table>'+
+  '<thead><tr><th style="width:70px">Sector</th><th>Indicator</th><th>Activity</th><th style="width:78px;text-align:right">Target</th><th style="width:78px;text-align:right">Achieved</th><th style="width:78px;text-align:right">%</th></tr></thead>'+
+  '<tbody>'+rows.map(function(r){
+    var pct=r.t>0?Math.min(100,Math.round(r.v/r.t*100)):0;
+    var bc=pct>=80?"ok":pct>=40?"wn":"er";
+    var sc=r.s==="PROTECTION"?"#60a5fa":r.s==="EDUCATION"?"#4ade80":"var(--color-text-secondary)";
+    return'<tr><td style="font-size:9px;font-weight:500;text-transform:'+(r.s?"uppercase":"none")+';color:'+sc+';white-space:nowrap">'+r.s+'</td>'+
+    '<td>'+r.l+'</td><td style="color:var(--color-text-secondary);font-size:10px">'+r.a+'</td>'+
+    '<td style="text-align:right;font-variant-numeric:tabular-nums">'+r.t.toLocaleString()+'</td>'+
+    '<td style="text-align:right;font-weight:500;color:'+(r.v>0?"var(--color-text-success)":"var(--color-text-secondary)")+';font-variant-numeric:tabular-nums">'+r.v.toLocaleString()+'</td>'+
+    '<td style="text-align:right"><span class="bj '+bc+'">'+pct+'%</span></td></tr>';
+  }).join("")+'</tbody></table></div></div>'+
+  '<div class="card" style="margin-bottom:14px">'+
+  '<div style="font-size:13px;font-weight:500;margin-bottom:10px">Narrative update</div>'+
+  '<div class="ng"><div><label>Challenges this month</label><textarea rows="4" placeholder="Enter text..."></textarea></div>'+
+  '<div><label>Actions taken</label><textarea rows="4" placeholder="Enter text..."></textarea></div>'+
+  '<div><label>Support needed from IRC</label><textarea rows="4" placeholder="Enter text..."></textarea></div></div></div>'+
+  '<div class="ai-panel">'+
+  '<div class="ai-head"><span class="ai-badge">AI</span>Auto-generate report narrative</div>'+
+  '<button class="ai-btn" id="btnGenReport">Generate narrative for IRC</button>'+
+  '<div class="ai-out" id="aiRptOut" style="color:var(--color-text-secondary);font-size:11px;margin-top:8px">Click to auto-generate a professional IRC report narrative based on your data.</div></div>'+
+  '<div class="rf"><span>Total records: '+tot.toLocaleString()+'</span><span>Taraqee Foundation MIS &middot; '+new Date().toLocaleDateString()+'</span></div>';
+}
+
+function bindReportAI(){
+  var btn=document.getElementById("btnGenReport");
+  if(!btn)return;
+  btn.addEventListener("click",function(){runAIReport(btn);});
+}
+
+async function runAIReport(btn){
+  var out=document.getElementById("aiRptOut");
+  if(!out)return;
+  btn.disabled=true;
+  out.innerHTML='<span class="spin"></span>Generating report narrative...';
+  var I=calcInd();
+  var prompt="Write a professional 2-paragraph narrative for a monthly donor report to IRC/ECHO for Taraqee Foundation's 'Building Resilience of Afghan Refugees and Host Communities' project in Balochistan, Pakistan.\n\nCurrent data:\n"+
+  "- ALP enrollment: "+I.alp+"/"+TGT.alp+" (target)\n"+
+  "- Formal school enrollment: "+I.formal+"/"+TGT.formal+"\n"+
+  "- CBPC members: "+I.cbpc+"/"+TGT.cbpc+"\n"+
+  "- Dignity kits: "+I.dignity+"/"+TGT.dignity+"\n"+
+  "- Outreach: "+I.outreach+"/"+TGT.outreach+"\n"+
+  "- Girls Shine (WGSS): "+I.wgss+"/"+TGT.wgss+"\n"+
+  "- Case management: "+I.cm+"/"+TGT.cm+"\n"+
+  "- Teachers trained: "+I.teachers+"/"+TGT.teachers+"\n\n"+
+  "Write as a professional NGO report. Highlight achievements, acknowledge gaps, use actual numbers. Two paragraphs: one for Protection, one for Education.";
+  try{
+    var resp=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:600,messages:[{role:"user",content:prompt}]})
+    });
+    var data=await resp.json();
+    out.innerHTML=(data.content&&data.content[0]&&data.content[0].text)||"No response.";
+  }catch(e){out.innerHTML='<span style="color:var(--color-text-danger)">Failed: '+e.message+'</span>';}
+  btn.disabled=false;
+}
+
+function bindMod(mod){
+  var def=MODS[mod];
+
+  var addBtn=document.getElementById("btnAdd");
+  if(addBtn)addBtn.addEventListener("click",function(){ST.showForm=true;ST.editIdx=null;render();});
+
+  var cancelBtns=[document.getElementById("btnCancel"),document.getElementById("btnCancel2")];
+  cancelBtns.forEach(function(b){if(b)b.addEventListener("click",function(){ST.showForm=false;ST.editIdx=null;render();});});
+
+  var saveBtn=document.getElementById("btnSave");
+  if(saveBtn)saveBtn.addEventListener("click",function(){
+    var fp=document.getElementById("formFields");
+    if(!fp)return;
+    var rec=getFormVals(fp);
+    rec._id=(ST.editIdx!==null&&DB[mod][ST.editIdx]._id)||Date.now().toString()+Math.random().toString(36).slice(2);
+    if(ST.editIdx!==null){DB[mod][ST.editIdx]=rec;}
+    else{DB[mod].push(rec);}
+    var msg=document.getElementById("saveMsg");
+    if(msg)msg.textContent="Saved!";
+    ST.showForm=false;ST.editIdx=null;
+    saveDB();render();
+  });
+
+  var sb=document.getElementById("searchBox");
+  if(sb)sb.addEventListener("input",function(){ST.search[mod]=this.value;ST.pg[mod]=0;render();});
+
+  var bx=document.querySelector(".bx");
+  if(bx)bx.addEventListener("click",function(e){
+    var eb=e.target.closest("[data-edit]"),db=e.target.closest("[data-del]");
+    if(eb){ST.showForm=true;ST.editIdx=parseInt(eb.getAttribute("data-edit"));render();}
+    if(db){var idx=parseInt(db.getAttribute("data-del"));if(confirm("Delete this record?")){DB[mod].splice(idx,1);saveDB();render();}}
+  });
+
+  var pgP=document.getElementById("pgPrev"),pgN=document.getElementById("pgNext");
+  if(pgP)pgP.addEventListener("click",function(){if((ST.pg[mod]||0)>0){ST.pg[mod]--;render();}});
+  if(pgN)pgN.addEventListener("click",function(){
+    var srch=ci(ST.search[mod]||"");
+    var filtered=srch?DB[mod].filter(function(r){return Object.values(r).some(function(v){return ci(v).indexOf(srch)>=0;});}):DB[mod];
+    var pages=Math.max(1,Math.ceil(filtered.length/15));
+    if((ST.pg[mod]||0)<pages-1){ST.pg[mod]++;render();}
+  });
+
+  var ddBtn=document.getElementById("btnDedupe");
+  if(ddBtn)ddBtn.addEventListener("click",function(){
+    var dups=findDups(mod);var removed=0;
+    var toRemove=dups.map(function(d){return d.i;}).sort(function(a,b){return b-a;});
+    toRemove.forEach(function(i){DB[mod].splice(i,1);removed++;});
+    saveDB();alert("Removed "+removed+" duplicate record(s).");render();
+  });
+
+  var expBtn=document.getElementById("btnExport");
+  if(expBtn)expBtn.addEventListener("click",function(){
+    var recs=DB[mod];if(!recs.length){alert("No records to export.");return;}
+    var headers=def.fields.map(function(f){return f.l;});
+    var rows=recs.map(function(r){return def.fields.map(function(f){return'"'+((r[f.k]||"").toString().replace(/"/g,"\"\""))+'"';});});
+    var csv=[headers.join(",")].concat(rows.map(function(r){return r.join(",");})).join("\n");
+    var blob=new Blob([csv],{type:"text/csv"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=mod+"_export_"+new Date().toISOString().slice(0,10)+".csv";a.click();
+  });
+
+  var upBtn=document.getElementById("btnUpload"),upInp=document.getElementById("xlsxFile");
+  if(upBtn&&upInp){
+    upBtn.addEventListener("click",function(){upInp.click();});
+    upInp.addEventListener("change",function(e){
+      var f=e.target.files[0];if(!f)return;
+      var reader=new FileReader();
+      reader.onload=function(ev){
+        try{
+          var wb=XLSX.read(ev.target.result,{type:"array"});
+          var ws=wb.Sheets[wb.SheetNames[0]];
+          var rows=XLSX.utils.sheet_to_json(ws,{defval:""});
+          if(!rows.length){ST.upResult[mod]='<div class="up-res" style="color:var(--color-text-danger)">No data found.</div>';render();return;}
+          var hdrs=Object.keys(rows[0]);
+          var map={};
+          def.fields.forEach(function(field){
+            var best=null,bestScore=0;
+            hdrs.forEach(function(h){
+              var hn=ci(h).replace(/[^a-z0-9]/g," ");
+              var fn=ci(field.l).replace(/[^a-z0-9]/g," ");
+              var fk=ci(field.k);
+              var score=0;
+              if(hn===fn)score=10;else if(hn===fk)score=9;
+              else if(hn.indexOf(fn)>=0||fn.indexOf(hn)>=0)score=6;
+              else if(hn.indexOf(fk)>=0)score=4;
+              fn.split(" ").forEach(function(w){if(w.length>2&&hn.indexOf(w)>=0)score+=2;});
+              if(score>bestScore){bestScore=score;best=h;}
+            });
+            if(best&&bestScore>0)map[field.k]=best;
+          });
+          var mapped=rows.map(function(row){
+            var rec={_id:Date.now().toString()+Math.random().toString(36).slice(2)};
+            def.fields.forEach(function(field){rec[field.k]=map[field.k]?(row[map[field.k]]||"").toString():"";});
+            return rec;
+          });
+          var mc=Object.keys(map).length;
+          var preview=hdrs.slice(0,12).map(function(h){
+            var mk=Object.keys(map).find(function(k){return map[k]===h;});
+            return'<span style="background:var(--color-background-'+(mk?"success":"secondary")+');color:var(--color-text-'+(mk?"success":"secondary")+');padding:2px 6px;border-radius:4px;font-size:10px;margin:2px;display:inline-block">'+h+(mk?" &rarr; "+def.fields.find(function(f){return f.k===mk;}).l:"")+'</span>';
+          }).join("")+(hdrs.length>12?"<span style='font-size:10px;color:var(--color-text-secondary)'> +more</span>":"");
+          var html='<div class="up-res"><div style="font-weight:500;font-size:12px;margin-bottom:6px">'+rows.length+' rows found &middot; '+mc+'/'+def.fields.length+' columns matched</div>'+
+            '<div style="margin-bottom:8px">'+preview+'</div>'+
+            '<button class="imp-btn" id="btnImport">Import '+rows.length+' records</button></div>';
+          ST.upResult[mod]=html;
+          var pendingRows=mapped;
+          render();
+          var ib=document.getElementById("btnImport");
+          if(ib)ib.addEventListener("click",function(){
+            DB[mod]=DB[mod].concat(pendingRows);saveDB();
+            ST.upResult[mod]='<div class="up-res" style="color:var(--color-text-success)">'+pendingRows.length+' records imported successfully.</div>';
+            render();
+          });
+        }catch(err){ST.upResult[mod]='<div class="up-res" style="color:var(--color-text-danger)">Error: '+err.message+'</div>';render();}
+      };
+      reader.readAsArrayBuffer(f);upInp.value="";
+    });
+  }
+}
+
+function render(){
+  var pg=ST.page;
+  document.getElementById("nav").querySelectorAll(".snav").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-page")===pg);});
+  document.getElementById("sbRecs").textContent=totalRecs().toLocaleString()+" total records";
+  var html="";
+  if(pg==="dashboard")html=dashHTML();
+  else if(pg==="analytics")html=analyticsHTML();
+  else if(pg==="report")html=reportHTML();
+  else if(MODS[pg])html=modHTML(pg);
+  document.getElementById("main").innerHTML=html;
+  if(MODS[pg])bindMod(pg);
+  if(pg==="report")bindReportAI();
+}
+
+function initNav(){
+  document.getElementById("nav").innerHTML=NAV.map(function(item){
+    if(!item)return'<div class="sdiv"></div>';
+    var on=ST.page===item.id?"on":"";
+    var tag=item.tag?'<span class="stag t'+item.tag+'">'+item.tag.toUpperCase()+'</span>':"";
+    return'<button class="snav '+on+'" data-page="'+item.id+'">'+item.l+tag+'</button>';
+  }).join("");
+  document.getElementById("nav").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-page]");
+    if(btn){ST.page=btn.getAttribute("data-page");ST.showForm=false;ST.editIdx=null;render();}
+  });
+}
+
+initNav();
+loadDB().then(function(){render();});
+</script>
