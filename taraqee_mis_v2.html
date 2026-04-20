@@ -1,0 +1,536 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{display:flex;min-height:720px;font-family:var(--font-sans);font-size:13px;color:var(--color-text-primary);background:var(--color-background-tertiary)}
+.sb{width:185px;background:#0f1f35;flex-shrink:0;display:flex;flex-direction:column}
+.sb-hd{padding:14px 13px 10px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.sb-t{font-size:14px;font-weight:500;color:#7dd3fc}
+.sb-s{font-size:9px;color:rgba(255,255,255,0.28);margin-top:2px;letter-spacing:.05em}
+.sb-nav{padding:5px 0;flex:1}
+.sb-div{height:1px;background:rgba(255,255,255,0.06);margin:4px 11px}
+.nb{display:flex;align-items:center;gap:7px;width:100%;padding:8px 13px;background:transparent;border:none;border-left:3px solid transparent;color:rgba(255,255,255,0.42);font-size:12px;cursor:pointer;text-align:left}
+.nb.on{background:rgba(125,211,252,0.1);border-left-color:#7dd3fc;color:#e0f2fe;font-weight:500}
+.tag{font-size:8px;font-weight:500;padding:2px 4px;border-radius:3px;margin-left:auto}
+.te{background:rgba(34,197,94,0.15);color:#86efac}
+.tp{background:rgba(96,165,250,0.15);color:#93c5fd}
+.main{flex:1;overflow:auto;padding:20px 22px}
+h1{font-size:17px;font-weight:500;margin-bottom:3px}
+.lede{font-size:11px;color:var(--color-text-secondary);margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:18px}
+.sc{background:var(--color-background-secondary);border-radius:8px;padding:12px;text-align:center}
+.sl{font-size:9px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.sv{font-size:22px;font-weight:500;line-height:1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:10px;padding:14px}
+.ch{font-size:11px;font-weight:500;margin-bottom:10px;padding-bottom:7px;border-bottom:.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%}
+.pr{margin-bottom:8px}
+.pt{display:flex;justify-content:space-between;margin-bottom:3px;font-size:10px}
+.pl{font-weight:500}
+.pn{color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.bj{padding:1px 5px;border-radius:5px;font-size:9px;font-weight:500;margin-left:4px}
+.ok{background:var(--color-background-success);color:var(--color-text-success)}
+.wn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.er{background:var(--color-background-danger);color:var(--color-text-danger)}
+.pt{height:4px;background:var(--color-background-secondary);border-radius:2px;overflow:hidden;margin-top:3px}
+.pf{height:100%;border-radius:2px}
+.tb{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.tb input[type=text]{padding:7px 10px;font-size:12px;width:165px}
+.tbr{display:flex;gap:8px}
+.ba{padding:7px 14px;font-size:12px;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:500}
+.bu{padding:7px 14px;font-size:12px;color:var(--color-text-primary);background:var(--color-background-secondary);border:.5px solid var(--color-border-secondary);border-radius:8px;cursor:pointer;font-weight:500}
+.bx{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+th{padding:8px 10px;text-align:left;font-weight:500;color:var(--color-text-secondary);background:var(--color-background-secondary);border-bottom:.5px solid var(--color-border-tertiary);white-space:nowrap;overflow:hidden}
+td{padding:7px 10px;border-bottom:.5px solid var(--color-border-tertiary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-primary)}
+.tm{color:var(--color-text-secondary)}
+.ta{text-align:right;white-space:nowrap}
+.be{font-size:10px;background:none;border:none;cursor:pointer;font-weight:500;margin-right:5px}
+.bd{font-size:10px;color:var(--color-text-danger);background:none;border:none;cursor:pointer}
+.emp{padding:36px;text-align:center;color:var(--color-text-secondary);font-size:12px}
+.fp{border-radius:10px;padding:16px;margin-bottom:14px;background:var(--color-background-primary)}
+.fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:.5px solid var(--color-border-tertiary);font-size:13px;font-weight:500}
+.fc{background:none;border:none;cursor:pointer;font-size:18px;color:var(--color-text-secondary);line-height:1}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+.fi label{display:block;font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;font-weight:500}
+.fi input,.fi select{width:100%;font-size:12px}
+.fa{display:flex;gap:8px;margin-top:12px}
+.bs{padding:8px 18px;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:500;font-size:12px}
+.bc{padding:8px 18px;font-size:12px;cursor:pointer}
+.pg{display:flex;justify-content:center;align-items:center;gap:8px;padding:9px;border-top:.5px solid var(--color-border-tertiary)}
+.pg button{padding:3px 10px;font-size:11px;cursor:pointer}
+.pg span{font-size:11px;color:var(--color-text-secondary)}
+.up{background:#f0fdf4;border:1.5px dashed #86efac;border-radius:10px;padding:16px;margin-bottom:14px;text-align:center}
+.up-t{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.up-s{font-size:11px;color:var(--color-text-secondary);margin-bottom:10px}
+.up-btn{padding:7px 16px;font-size:12px;font-weight:500;background:#15803d;color:#fff;border:none;border-radius:8px;cursor:pointer}
+.up-res{margin-top:10px;font-size:11px;padding:8px 12px;background:var(--color-background-secondary);border-radius:8px;text-align:left}
+.imp-btn{padding:7px 16px;font-size:12px;font-weight:500;background:#0369a1;color:#fff;border:none;border-radius:8px;cursor:pointer;margin-top:8px}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-bottom:14px}
+.mf label{display:block;font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;font-weight:500}
+.mf input,.mf select{width:100%;font-size:12px}
+.ms{font-size:12px;font-weight:500;padding:7px 0}
+.ng{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:10px}
+.ng label{display:block;font-size:10px;color:var(--color-text-secondary);margin-bottom:4px;font-weight:500}
+.ng textarea{width:100%;font-size:11px;padding:7px 9px;border:.5px solid var(--color-border-secondary);border-radius:8px;resize:vertical;background:var(--color-background-secondary);color:var(--color-text-primary);box-sizing:border-box}
+.rf{padding:7px 12px;background:var(--color-background-secondary);border-radius:8px;font-size:10px;color:var(--color-text-secondary);display:flex;justify-content:space-between;margin-top:12px}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mk{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:10px;padding:12px}
+.mh{font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px}
+.mr{display:flex;justify-content:space-between;font-size:11px;padding:2px 0;border-bottom:.5px solid var(--color-border-tertiary)}
+</style>
+
+<div class="app">
+<div class="sb">
+  <div class="sb-hd"><div class="sb-t">Taraqee MIS</div><div class="sb-s">ECHO &middot; IRC &middot; Balochistan</div></div>
+  <div class="sb-nav" id="nav"></div>
+</div>
+<div class="main" id="main"><div style="padding:20px;color:var(--color-text-secondary);font-size:12px">Loading...</div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+var T={outreach:16600,wgss:2400,dignity:2400,cbpc:680,menBoys:3300,cm:1700,cpRef:480,refWS:133,gbvCM:1560,helpdesk:9825,legal:4760,seminar:13100,pss:560,alp:2240,formal:8480,teachers:179,pssEdu:1400,care:19000};
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DISTS=["Chaman","Killa Abdullah","Pishin"];
+var SKEY="tmis_v5";
+
+var DB={beneficiaries:[],alp:[],cbpc:[],dignity:[],girlsShine:[],outreach:[],formal:[],training:[]};
+var state={page:"dashboard",showForm:false,editIdx:null,search:{},pg:{},uploadResult:null};
+
+var MODS={
+  beneficiaries:{title:"Master Beneficiary Registry",color:"#334155",tag:null,fields:[
+    {k:"benId",l:"Beneficiary ID",p:"BEN-0001"},{k:"name",l:"Full Name"},{k:"fatherName",l:"Father / Husband Name"},
+    {k:"gender",l:"Gender",opts:["Male","Female"]},{k:"dob",l:"Date of Birth",t:"date"},
+    {k:"nationality",l:"Nationality",opts:["Refugee","Host"]},{k:"district",l:"District",opts:DISTS},
+    {k:"uc",l:"UC"},{k:"village",l:"Village"},{k:"cnic",l:"CNIC / POR"},{k:"contact",l:"Contact"},
+    {k:"disability",l:"Disability",opts:["No","Yes"]},{k:"programmes",l:"Programmes",p:"ALP, DK..."}
+  ]},
+  alp:{title:"ALP Database",color:"#15803d",tag:"edu",fields:[
+    {k:"benId",l:"Beneficiary ID",p:"BEN-0001"},{k:"name",l:"Student Name"},
+    {k:"gender",l:"Gender",opts:["Boy","Girl"]},{k:"nationality",l:"Nationality",opts:["Refugee","Host"]},
+    {k:"district",l:"District",opts:DISTS},{k:"uc",l:"UC"},{k:"village",l:"Village"},
+    {k:"alpName",l:"ALP Name"},{k:"alpCode",l:"ALP Code",p:"ECHO-CHALP13"},{k:"clientCode",l:"Client Code"},
+    {k:"age",l:"Age",t:"number"},{k:"transStatus",l:"Transition Status",opts:["Package A","Package B","Package C","Transitioned","Dropout"]},
+    {k:"enrollStatus",l:"Enrollment Status",opts:["Active","Dropout","Transitioned","Completed"]},
+    {k:"language",l:"Language",opts:["Pashto","Dari","Urdu","Balochi","Other"]},
+    {k:"disability",l:"Disability",opts:["No","Yes"]},{k:"fatherCNIC",l:"Father CNIC / POR"},
+    {k:"guardianContact",l:"Guardian Contact"},{k:"distanceKm",l:"Distance (KM)"},
+    {k:"dropClass",l:"Dropout Class"},{k:"dropSchool",l:"Dropout School"},
+    {k:"remarks",l:"Remarks"},{k:"month",l:"Month",opts:MONTHS},{k:"year",l:"Year",p:"2025"}
+  ]},
+  cbpc:{title:"CBPC Database",color:"#1d4ed8",tag:"prot",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Name"},
+    {k:"gender",l:"Gender",opts:["Male","Female"]},{k:"age",l:"Age",t:"number"},
+    {k:"residStatus",l:"Residential Status",opts:["Refugee","Host"]},{k:"district",l:"District",opts:DISTS},
+    {k:"uc",l:"UC"},{k:"hubName",l:"HUB / WGSS Name"},
+    {k:"designation",l:"Designation",opts:["Chairperson","Secretary","Treasurer","Member","Focal Point","President"]},
+    {k:"cnic",l:"CNIC"},{k:"contact",l:"Contact"},{k:"qualification",l:"Qualification"},
+    {k:"cpGbvExp",l:"CP / GBV Exp",opts:["Yes","No"]},
+    {k:"marital",l:"Marital Status",opts:["Married","Unmarried","Widow","Divorced"]},
+    {k:"occupation",l:"Occupation"},{k:"month",l:"Month",opts:MONTHS}
+  ]},
+  dignity:{title:"Dignity Kits",color:"#0369a1",tag:"prot",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Client Name"},
+    {k:"gender",l:"Gender",opts:["Female","Male"]},{k:"age",l:"Age",t:"number"},
+    {k:"residStatus",l:"Residential Status",opts:["Refugee","Host"]},{k:"district",l:"District",opts:DISTS},
+    {k:"uc",l:"UC"},{k:"village",l:"Village / Safe Space"},{k:"facilitator",l:"Facilitator"},
+    {k:"distDate",l:"Distribution Date",t:"date"},{k:"cnic",l:"CNIC / POR"},
+    {k:"kitsRcvd",l:"Kits Received",opts:["Yes","No"]},{k:"mhmOri",l:"MHM Orientation",opts:["Yes","No"]},
+    {k:"disability",l:"Disability",opts:["No","Yes"]},{k:"month",l:"Month",opts:MONTHS}
+  ]},
+  girlsShine:{title:"Girls Shine (WGSS)",color:"#7c3aed",tag:"prot",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Name"},
+    {k:"nationality",l:"Nationality",opts:["Refugee","Host"]},{k:"age",l:"Age",t:"number"},
+    {k:"district",l:"District",opts:DISTS},{k:"uc",l:"UC"},{k:"village",l:"Village / Safe Space"},
+    {k:"fatherName",l:"Father / Husband Name"},{k:"cnic",l:"CNIC / POR"},{k:"contact",l:"Contact"},
+    {k:"phase",l:"Phase",opts:["1st Phase","2nd Phase","3rd Phase"]},
+    {k:"sessionDate",l:"Session Date",t:"date"},{k:"month",l:"Month",opts:MONTHS}
+  ]},
+  outreach:{title:"Outreach & Case Management",color:"#0284c7",tag:"prot",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Name"},
+    {k:"gender",l:"Gender",opts:["Male","Female"]},{k:"age",l:"Age",t:"number"},
+    {k:"nationality",l:"Nationality",opts:["Refugee","Host"]},{k:"district",l:"District",opts:DISTS},
+    {k:"uc",l:"UC"},{k:"village",l:"Village"},
+    {k:"actType",l:"Activity Type",opts:["Outreach","Case Management (Protection)","Case Management (GBV)","CP Referral","PSS Group (PM+)","Info Helpdesk","Legal Information","Legal Counselling","Info Seminar","Referral Workshop","Men & Boys Hub","Cash for Protection"]},
+    {k:"serviceDate",l:"Service Date",t:"date"},{k:"caseRef",l:"Case Reference #"},
+    {k:"refService",l:"Referral Service"},{k:"outcome",l:"Outcome",opts:["Ongoing","Closed","Referred","Pending"]},
+    {k:"month",l:"Month",opts:MONTHS}
+  ]},
+  formal:{title:"Formal School Enrollment",color:"#059669",tag:"edu",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Student Name"},
+    {k:"gender",l:"Gender",opts:["Boy","Girl"]},{k:"nationality",l:"Nationality",opts:["Refugee","Host"]},
+    {k:"age",l:"Age",t:"number"},{k:"district",l:"District",opts:DISTS},
+    {k:"uc",l:"UC"},{k:"schoolName",l:"School Name"},
+    {k:"schoolType",l:"School Type",opts:["GBPS","GGPS","GBMS","GGMS","Private","Community"]},
+    {k:"classEnrolled",l:"Class Enrolled"},{k:"enrollDate",l:"Enrollment Date",t:"date"},
+    {k:"ptsmcActive",l:"PTSMC Active",opts:["Yes","No"]},{k:"sipDev",l:"SIP Developed",opts:["Yes","No"]},
+    {k:"fatherCNIC",l:"Father CNIC / POR"},{k:"month",l:"Month",opts:MONTHS}
+  ]},
+  training:{title:"Teacher Training & PSS",color:"#16a34a",tag:"edu",fields:[
+    {k:"benId",l:"Beneficiary ID"},{k:"name",l:"Name"},
+    {k:"gender",l:"Gender",opts:["Male","Female"]},{k:"district",l:"District",opts:DISTS},
+    {k:"designation",l:"Designation"},
+    {k:"actType",l:"Activity Type",opts:["Teacher Training","Head Teacher Training","Education Manager Training","PSS (Student)","PSS (Teacher)","PSS (Staff)","Caregiver Mobilization","Enrollment Campaign"]},
+    {k:"schoolLoc",l:"School / Location"},{k:"trainingDate",l:"Training Date",t:"date"},
+    {k:"duration",l:"Duration (Days)",t:"number"},{k:"month",l:"Month",opts:MONTHS}
+  ]}
+};
+
+var NAV=[
+  {id:"dashboard",label:"Dashboard"},
+  {id:"beneficiaries",label:"Beneficiaries"},
+  null,
+  {id:"alp",label:"ALP Database",tag:"edu"},
+  {id:"formal",label:"Formal Schools",tag:"edu"},
+  {id:"training",label:"Training & PSS",tag:"edu"},
+  null,
+  {id:"cbpc",label:"CBPC Members",tag:"prot"},
+  {id:"dignity",label:"Dignity Kits",tag:"prot"},
+  {id:"girlsShine",label:"Girls Shine",tag:"prot"},
+  {id:"outreach",label:"Outreach & CM",tag:"prot"},
+  null,
+  {id:"report",label:"Monthly Report"}
+];
+
+async function loadDB(){try{var r=await window.storage.get(SKEY);if(r&&r.value){var d=JSON.parse(r.value);Object.keys(DB).forEach(function(k){if(d[k])DB[k]=d[k];});}}catch(e){}}
+async function saveDB(){try{await window.storage.set(SKEY,JSON.stringify(DB));}catch(e){}}
+
+function ci(s){return(s||"").toString().toLowerCase();}
+function cnt(arr,k,v){return arr.filter(function(r){return ci(r[k])===ci(v);}).length;}
+function cntMany(arr,k,vs){return arr.filter(function(r){return vs.map(ci).indexOf(ci(r[k]))>=0;}).length;}
+
+function calcInd(){
+  var o=DB.outreach;
+  return{
+    outreach:cnt(o,"actType","Outreach"),wgss:DB.girlsShine.length,dignity:DB.dignity.length,cbpc:DB.cbpc.length,
+    menBoys:cnt(o,"actType","Men & Boys Hub"),
+    cm:cntMany(o,"actType",["Case Management (Protection)","Cash for Protection"]),
+    cpRef:cnt(o,"actType","CP Referral"),refWS:cnt(o,"actType","Referral Workshop"),
+    gbvCM:cnt(o,"actType","Case Management (GBV)"),helpdesk:cnt(o,"actType","Info Helpdesk"),
+    legal:cntMany(o,"actType",["Legal Information","Legal Counselling"]),
+    seminar:cnt(o,"actType","Info Seminar"),pss:cnt(o,"actType","PSS Group (PM+)"),
+    alp:DB.alp.filter(function(r){return r.enrollStatus==="Active";}).length,
+    girls:DB.alp.filter(function(r){return r.gender==="Girl"&&r.enrollStatus==="Active";}).length,
+    formal:DB.formal.length,
+    teachers:cntMany(DB.training,"actType",["Teacher Training","Head Teacher Training","Education Manager Training"]),
+    pssEdu:cntMany(DB.training,"actType",["PSS (Student)","PSS (Teacher)","PSS (Staff)"]),
+    care:cnt(DB.training,"actType","Caregiver Mobilization")
+  };
+}
+
+function pb(label,cur,tgt,color){
+  var pct=tgt>0?Math.min(100,Math.round(cur/tgt*100)):0;
+  var bc=pct>=80?"ok":pct>=40?"wn":"er";
+  return '<div class="pr"><div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:10px"><span style="font-weight:500">'+label+'</span><span style="color:var(--color-text-secondary);font-variant-numeric:tabular-nums">'+cur.toLocaleString()+"/"+tgt.toLocaleString()+'<span class="bj '+bc+'">'+pct+'%</span></span></div><div class="pt"><div class="pf" style="width:'+pct+'%;background:'+color+'"></div></div></div>';
+}
+
+function dashHTML(){
+  var I=calcInd();
+  var tot=Object.values(DB).reduce(function(s,a){return s+a.length;},0);
+  var gpct=I.alp>0?Math.round(I.girls/I.alp*100):0;
+  var rAlp=DB.alp.filter(function(r){return r.nationality==="Refugee"&&r.enrollStatus==="Active";}).length;
+  var hAlp=DB.alp.filter(function(r){return r.nationality==="Host"&&r.enrollStatus==="Active";}).length;
+  var drop=DB.alp.filter(function(r){return r.enrollStatus==="Dropout";}).length;
+  return '<h1>Programme dashboard</h1><p class="lede">Building Resilience of Afghan Refugees & Host Communities &middot; Balochistan &middot; ECHO</p>'+
+  '<div class="stats">'+
+  '<div class="sc"><div class="sl">Total records</div><div class="sv" style="color:#7dd3fc">'+tot.toLocaleString()+'</div></div>'+
+  '<div class="sc"><div class="sl">ALP active</div><div class="sv" style="color:#86efac">'+I.alp.toLocaleString()+'</div></div>'+
+  '<div class="sc"><div class="sl">Formal enrolled</div><div class="sv" style="color:#86efac">'+I.formal.toLocaleString()+'</div></div>'+
+  '<div class="sc"><div class="sl">Protection served</div><div class="sv" style="color:#93c5fd">'+(I.outreach+I.wgss+I.dignity+I.cbpc).toLocaleString()+'</div></div>'+
+  '<div class="sc"><div class="sl">% Girls ALP</div><div class="sv" style="color:#f9a8d4">'+gpct+'%</div></div>'+
+  '</div>'+
+  '<div class="g2">'+
+  '<div class="card"><div class="ch"><div class="dot" style="background:#60a5fa"></div>Protection indicators</div>'+
+  pb("Outreach activities",I.outreach,T.outreach,"#3b82f6")+pb("Women & Girls Safe Spaces",I.wgss,T.wgss,"#8b5cf6")+
+  pb("Dignity kits",I.dignity,T.dignity,"#06b6d4")+pb("CBPC members",I.cbpc,T.cbpc,"#0ea5e9")+
+  pb("Men & Boys hubs",I.menBoys,T.menBoys,"#2dd4bf")+pb("Case management (PCM)",I.cm,T.cm,"#6366f1")+
+  pb("Case management (GBV)",I.gbvCM,T.gbvCM,"#a78bfa")+pb("CP referrals",I.cpRef,T.cpRef,"#c084fc")+
+  pb("PSS Group (PM+)",I.pss,T.pss,"#818cf8")+pb("Info helpdesk",I.helpdesk,T.helpdesk,"#38bdf8")+
+  pb("Legal information",I.legal,T.legal,"#22d3ee")+pb("Info seminars",I.seminar,T.seminar,"#34d399")+
+  pb("Referral workshops",I.refWS,T.refWS,"#4ade80")+'</div>'+
+  '<div style="display:flex;flex-direction:column;gap:12px">'+
+  '<div class="card"><div class="ch"><div class="dot" style="background:#22c55e"></div>Education indicators</div>'+
+  pb("ALP enrollment",I.alp,T.alp,"#22c55e")+pb("Formal school enrollment",I.formal,T.formal,"#16a34a")+
+  pb("Teachers trained",I.teachers,T.teachers,"#4ade80")+pb("PSS recipients",I.pssEdu,T.pssEdu,"#86efac")+
+  pb("Caregivers mobilized",I.care,T.care,"#a3e635")+'</div>'+
+  '<div class="mc">'+
+  '<div class="mk"><div class="mh">ALP by district</div>'+DISTS.map(function(d){var n=DB.alp.filter(function(r){return r.district===d&&r.enrollStatus==="Active";}).length;return'<div class="mr"><span style="color:var(--color-text-secondary)">'+d+'</span><span style="font-weight:500">'+n+'</span></div>';}).join("")+'</div>'+
+  '<div class="mk"><div class="mh">ALP breakdown</div>'+
+  '<div class="mr"><span style="color:var(--color-text-secondary)">% Girls</span><span style="font-weight:500;color:#f9a8d4">'+gpct+'%</span></div>'+
+  '<div class="mr"><span style="color:var(--color-text-secondary)">Refugee</span><span style="font-weight:500;color:#93c5fd">'+rAlp+'</span></div>'+
+  '<div class="mr"><span style="color:var(--color-text-secondary)">Host</span><span style="font-weight:500;color:#86efac">'+hAlp+'</span></div>'+
+  '<div class="mr"><span style="color:var(--color-text-secondary)">Dropout</span><span style="font-weight:500;color:var(--color-text-danger)">'+drop+'</span></div>'+
+  '</div></div></div></div>';
+}
+
+function fieldEl(f,val){
+  val=val||"";
+  if(f.opts){
+    var ops=f.opts.map(function(o){return'<option value="'+o+'"'+(val===o?" selected":"")+'>'+o+'</option>';}).join("");
+    return'<div class="fi"><label>'+f.l+'</label><select data-k="'+f.k+'"><option value="">Select...</option>'+ops+'</select></div>';
+  }
+  return'<div class="fi"><label>'+f.l+'</label><input type="'+(f.t||"text")+'" data-k="'+f.k+'" value="'+val.toString().replace(/"/g,"&quot;")+'" placeholder="'+(f.p||"")+'"></div>';
+}
+
+function getFormVals(container){
+  var rec={};
+  var els=container.querySelectorAll("[data-k]");
+  els.forEach(function(el){rec[el.getAttribute("data-k")]=el.value;});
+  return rec;
+}
+
+function modHTML(mod){
+  var def=MODS[mod];
+  var recs=DB[mod];
+  var srch=ci(state.search[mod]||"");
+  var filtered=srch?recs.filter(function(r){return Object.values(r).some(function(v){return ci(v).indexOf(srch)>=0;});}):recs;
+  var PER=15,pg=state.pg[mod]||0;
+  var pages=Math.max(1,Math.ceil(filtered.length/PER));
+  if(pg>=pages)pg=0;
+  var visible=filtered.slice(pg*PER,pg*PER+PER);
+  var tf=def.fields.slice(0,5);
+
+  var formHTML="";
+  if(state.showForm){
+    var rec=state.editIdx!==null?recs[state.editIdx]:{};
+    formHTML='<div class="fp" id="formPanel" style="border:1.5px solid '+def.color+'">'+
+      '<div class="fh">'+(state.editIdx!==null?"Edit record":"New record")+
+      '<button class="fc" id="btnCancel">&#x2715;</button></div>'+
+      '<div class="fg" id="formFields">'+def.fields.map(function(f){return fieldEl(f,rec[f.k]||"");}).join("")+'</div>'+
+      '<div class="fa"><button class="bs" id="btnSave" style="background:'+def.color+'">'+(state.editIdx!==null?"Update":"Save record")+'</button>'+
+      '<button class="bc" id="btnCancel2">Cancel</button></div></div>';
+  }
+
+  var rows=visible.length?
+    '<div style="overflow-x:auto"><table><thead><tr><th style="width:28px">#</th>'+
+    tf.map(function(f){return'<th>'+f.l+'</th>';}).join("")+
+    '<th style="width:76px;text-align:right">Actions</th></tr></thead><tbody>'+
+    visible.map(function(r,i){
+      var gi=recs.indexOf(r);
+      return'<tr><td class="tm">'+(pg*PER+i+1)+'</td>'+
+      tf.map(function(f){var v=r[f.k]||"";return'<td>'+(v||'<span class="tm">—</span>')+'</td>';}).join("")+
+      '<td class="ta"><button class="be" data-edit="'+gi+'" style="color:'+def.color+'">Edit</button><button class="bd" data-del="'+gi+'">Del</button></td></tr>';
+    }).join("")+'</tbody></table></div>'+
+    (pages>1?'<div class="pg"><button id="pgPrev">&#8249;</button><span>Page '+(pg+1)+" / "+pages+'</span><button id="pgNext">&#8250;</button></div>':'')
+    :'<div class="emp">'+(srch?"No records match.":"No records yet — click + Add to begin.")+'</div>';
+
+  return '<h1>'+def.title+'</h1><p class="lede">'+recs.length+' total records</p>'+
+  '<div class="up"><div class="up-t">Upload from Excel</div>'+
+  '<div class="up-s">Upload your existing .xlsx file. Column headers are matched automatically.</div>'+
+  '<input type="file" id="xlsxFile" accept=".xlsx,.xls,.csv" style="display:none">'+
+  '<button class="up-btn" id="btnUpload">Choose Excel file</button>'+
+  '<div id="upResult"></div></div>'+
+  '<div class="tb">'+
+  '<input type="text" id="searchBox" placeholder="Search records..." value="'+(state.search[mod]||"")+'">'+
+  '<div class="tbr"><button class="ba" id="btnAdd" style="background:'+def.color+'">+ Add</button></div>'+
+  '</div>'+formHTML+
+  '<div class="bx">'+rows+'</div>';
+}
+
+function reportHTML(){
+  var I=calcInd();
+  var tot=Object.values(DB).reduce(function(s,a){return s+a.length;},0);
+  var rows=[
+    {sec:"PROTECTION",l:"# Outreach activities",a:"Outreach Activities",t:T.outreach,v:I.outreach},
+    {sec:"",l:"# WGSS (Girls Shine)",a:"Women & Girls Safe Spaces",t:T.wgss,v:I.wgss},
+    {sec:"",l:"# Dignity kits distributed",a:"Dignity Kit Distribution",t:T.dignity,v:I.dignity},
+    {sec:"",l:"# CBPC members",a:"Community Committees",t:T.cbpc,v:I.cbpc},
+    {sec:"",l:"# Men & Boys hub",a:"Men & Boys Protection Hubs",t:T.menBoys,v:I.menBoys},
+    {sec:"",l:"# Case management (PCM)",a:"PCM + CP/GBV + Cash",t:T.cm,v:I.cm},
+    {sec:"",l:"# Case management (GBV)",a:"GBV Case Management",t:T.gbvCM,v:I.gbvCM},
+    {sec:"",l:"# CP referrals",a:"CP Identification & Referral",t:T.cpRef,v:I.cpRef},
+    {sec:"",l:"# Referral workshops",a:"Referral Mechanism Workshops",t:T.refWS,v:I.refWS},
+    {sec:"",l:"# PSS Group (PM+)",a:"Focused PSS for Adults",t:T.pss,v:I.pss},
+    {sec:"",l:"# Info helpdesk",a:"Information Helpdesk",t:T.helpdesk,v:I.helpdesk},
+    {sec:"",l:"# Legal information",a:"Legal Info & Counselling",t:T.legal,v:I.legal},
+    {sec:"",l:"# Information seminars",a:"Information Seminars",t:T.seminar,v:I.seminar},
+    {sec:"EDUCATION",l:"# ALP enrollment",a:"ALP Centers (non-formal)",t:T.alp,v:I.alp},
+    {sec:"",l:"# Formal school enrollment",a:"Enrollment Campaigns",t:T.formal,v:I.formal},
+    {sec:"",l:"# Teachers trained",a:"Teacher / Manager Training",t:T.teachers,v:I.teachers},
+    {sec:"",l:"# PSS recipients",a:"PSS Sessions (students/teachers)",t:T.pssEdu,v:I.pssEdu},
+    {sec:"",l:"# Caregivers mobilized",a:"Community Mobilization",t:T.care,v:I.care}
+  ];
+  return '<h1>Monthly progress report</h1><p class="lede">For submission to IRC &middot; Project EC-559 &middot; ECHO</p>'+
+  '<div class="card" style="margin-bottom:14px"><div class="rg">'+
+  '<div class="mf"><label>Implementing partner</label><div class="ms">Taraqee Foundation</div></div>'+
+  '<div class="mf"><label>Reporting period</label><div style="display:flex;gap:5px"><select style="flex:1;font-size:12px">'+MONTHS.map(function(m){return'<option>'+m+'</option>';}).join("")+'</select><input type="text" value="'+new Date().getFullYear()+'" style="width:50px;font-size:12px"></div></div>'+
+  '<div class="mf"><label>Prepared by</label><input type="text" placeholder="MIS Officer name" style="font-size:12px;width:100%"></div>'+
+  '<div class="mf"><label>Report date</label><div class="ms" style="color:var(--color-text-secondary);font-size:12px">'+new Date().toLocaleDateString("en-PK",{day:"numeric",month:"long",year:"numeric"})+'</div></div>'+
+  '</div></div>'+
+  '<div class="bx" style="margin-bottom:14px"><div style="overflow-x:auto"><table>'+
+  '<thead><tr><th style="width:70px">Sector</th><th>Indicator</th><th>Activity</th><th style="width:80px;text-align:right">Target</th><th style="width:80px;text-align:right">Achieved</th><th style="width:80px;text-align:right">Achievement</th></tr></thead>'+
+  '<tbody>'+rows.map(function(r){
+    var pct=r.t>0?Math.min(100,Math.round(r.v/r.t*100)):0;
+    var bc=pct>=80?"ok":pct>=40?"wn":"er";
+    var sc=r.sec==="PROTECTION"?"#60a5fa":r.sec==="EDUCATION"?"#4ade80":"var(--color-text-secondary)";
+    return'<tr><td style="font-size:9px;font-weight:500;text-transform:'+(r.sec?"uppercase":"none")+';letter-spacing:'+(r.sec?".06em":"normal")+';color:'+sc+';white-space:nowrap">'+r.sec+'</td>'+
+    '<td>'+r.l+'</td><td style="color:var(--color-text-secondary);font-size:10px">'+r.a+'</td>'+
+    '<td style="text-align:right;font-variant-numeric:tabular-nums">'+r.t.toLocaleString()+'</td>'+
+    '<td style="text-align:right;font-weight:500;color:'+(r.v>0?"var(--color-text-success)":"var(--color-text-secondary)")+';font-variant-numeric:tabular-nums">'+r.v.toLocaleString()+'</td>'+
+    '<td style="text-align:right"><span class="bj '+bc+'">'+pct+'%</span></td></tr>';
+  }).join("")+'</tbody></table></div></div>'+
+  '<div class="card" style="margin-bottom:14px"><div style="font-size:13px;font-weight:500;margin-bottom:10px">Narrative update</div>'+
+  '<div class="ng"><div><label>Challenges this month</label><textarea rows="4" placeholder="Enter text..."></textarea></div>'+
+  '<div><label>Actions taken</label><textarea rows="4" placeholder="Enter text..."></textarea></div>'+
+  '<div><label>Support needed from IRC</label><textarea rows="4" placeholder="Enter text..."></textarea></div></div></div>'+
+  '<div class="rf"><span>Total records: '+tot.toLocaleString()+'</span><span>Taraqee Foundation MIS &middot; '+new Date().toLocaleDateString()+'</span></div>';
+}
+
+function renderNav(){
+  document.getElementById("nav").innerHTML=NAV.map(function(item){
+    if(!item)return'<div class="sb-div"></div>';
+    var on=state.page===item.id?"on":"";
+    var tag=item.tag?'<span class="tag t'+item.tag+'">'+item.tag.toUpperCase()+'</span>':"";
+    return'<button class="nb '+on+'" data-page="'+item.id+'">'+item.label+tag+'</button>';
+  }).join("");
+  document.getElementById("nav").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-page]");
+    if(btn){state.page=btn.getAttribute("data-page");state.showForm=false;state.editIdx=null;render();}
+  });
+}
+
+function bindMain(mod){
+  var el=document.getElementById("main");
+
+  var addBtn=document.getElementById("btnAdd");
+  if(addBtn){addBtn.addEventListener("click",function(){state.showForm=true;state.editIdx=null;render();});}
+
+  var cancelBtns=[document.getElementById("btnCancel"),document.getElementById("btnCancel2")];
+  cancelBtns.forEach(function(b){if(b)b.addEventListener("click",function(){state.showForm=false;state.editIdx=null;render();});});
+
+  var saveBtn=document.getElementById("btnSave");
+  if(saveBtn){saveBtn.addEventListener("click",function(){
+    var fp=document.getElementById("formFields");
+    if(!fp)return;
+    var rec=getFormVals(fp);
+    rec._id=Date.now().toString();
+    if(state.editIdx!==null){DB[mod][state.editIdx]=rec;}
+    else{DB[mod].push(rec);}
+    state.showForm=false;state.editIdx=null;
+    saveDB();render();
+  });}
+
+  var sb=document.getElementById("searchBox");
+  if(sb){sb.addEventListener("input",function(){state.search[mod]=sb.value;state.pg[mod]=0;
+    var container=document.querySelector(".bx");
+    if(container){
+      var def=MODS[mod];var recs=DB[mod];var srch=ci(sb.value);
+      var filtered=srch?recs.filter(function(r){return Object.values(r).some(function(v){return ci(v).indexOf(srch)>=0;});}):recs;
+      var PER=15,pg=0,pages=Math.max(1,Math.ceil(filtered.length/PER));
+      var tf=def.fields.slice(0,5);
+      var rows=filtered.length?'<div style="overflow-x:auto"><table><thead><tr><th style="width:28px">#</th>'+tf.map(function(f){return'<th>'+f.l+'</th>';}).join("")+'<th style="width:76px;text-align:right">Actions</th></tr></thead><tbody>'+
+      filtered.slice(0,PER).map(function(r,i){var gi=recs.indexOf(r);return'<tr><td class="tm">'+(i+1)+'</td>'+tf.map(function(f){var v=r[f.k]||"";return'<td>'+(v||'<span class="tm">—</span>')+'</td>';}).join("")+
+      '<td class="ta"><button class="be" data-edit="'+gi+'" style="color:'+def.color+'">Edit</button><button class="bd" data-del="'+gi+'">Del</button></td></tr>';}).join("")+'</tbody></table></div>':'<div class="emp">No records match.</div>';
+      container.innerHTML=rows;bindTableBtns(mod);
+    }
+  });}
+
+  var pgP=document.getElementById("pgPrev"),pgN=document.getElementById("pgNext");
+  if(pgP){pgP.addEventListener("click",function(){if((state.pg[mod]||0)>0){state.pg[mod]=(state.pg[mod]||0)-1;render();}});}
+  if(pgN){pgN.addEventListener("click",function(){
+    var def=MODS[mod];var recs=DB[mod];var srch=ci(state.search[mod]||"");
+    var filtered=srch?recs.filter(function(r){return Object.values(r).some(function(v){return ci(v).indexOf(srch)>=0;});}):recs;
+    var pages=Math.max(1,Math.ceil(filtered.length/15));
+    if((state.pg[mod]||0)<pages-1){state.pg[mod]=(state.pg[mod]||0)+1;render();}
+  });}
+
+  bindTableBtns(mod);
+  bindUpload(mod);
+}
+
+function bindTableBtns(mod){
+  var bx=document.querySelector(".bx");
+  if(!bx)return;
+  bx.addEventListener("click",function(e){
+    var eb=e.target.closest("[data-edit]"),db=e.target.closest("[data-del]");
+    if(eb){state.showForm=true;state.editIdx=parseInt(eb.getAttribute("data-edit"));render();}
+    if(db){var idx=parseInt(db.getAttribute("data-del"));if(confirm("Delete this record?")){DB[mod].splice(idx,1);saveDB();render();}}
+  });
+}
+
+function bindUpload(mod){
+  var btn=document.getElementById("btnUpload");
+  var inp=document.getElementById("xlsxFile");
+  if(!btn||!inp)return;
+  btn.addEventListener("click",function(){inp.click();});
+  inp.addEventListener("change",function(e){
+    var f=e.target.files[0];if(!f)return;
+    var reader=new FileReader();
+    reader.onload=function(ev){
+      try{
+        var wb=XLSX.read(ev.target.result,{type:"array"});
+        var ws=wb.Sheets[wb.SheetNames[0]];
+        var rows=XLSX.utils.sheet_to_json(ws,{defval:""});
+        if(!rows.length){document.getElementById("upResult").innerHTML='<div class="up-res" style="color:var(--color-text-danger)">No data found in file.</div>';return;}
+        var def=MODS[mod];
+        var hdrs=Object.keys(rows[0]);
+        var map={};
+        def.fields.forEach(function(field){
+          var best=null,bestScore=0;
+          hdrs.forEach(function(h){
+            var hn=ci(h).replace(/[^a-z0-9]/g," ");
+            var fn=ci(field.l).replace(/[^a-z0-9]/g," ");
+            var fk=ci(field.k).replace(/[^a-z0-9]/g," ");
+            var score=0;
+            if(hn===fn)score=10;
+            else if(hn===fk)score=9;
+            else if(hn.indexOf(fn)>=0||fn.indexOf(hn)>=0)score=5;
+            else if(hn.indexOf(fk)>=0||fk.indexOf(hn)>=0)score=4;
+            var fnWords=fn.split(" ");
+            var hnWords=hn.split(" ");
+            fnWords.forEach(function(w){if(w.length>2&&hnWords.indexOf(w)>=0)score+=2;});
+            if(score>bestScore){bestScore=score;best=h;}
+          });
+          if(best&&bestScore>0)map[field.k]=best;
+        });
+        var mapped=rows.map(function(row){
+          var rec={_id:Date.now().toString()+Math.random()};
+          def.fields.forEach(function(field){rec[field.k]=map[field.k]?(row[map[field.k]]||"").toString():"";});
+          return rec;
+        });
+        var mappedCount=Object.keys(map).length;
+        var preview=hdrs.map(function(h){var matched=Object.keys(map).find(function(k){return map[k]===h;});return'<span style="background:var(--color-background-'+(matched?"success":"secondary")+');color:var(--color-text-'+(matched?"success":"secondary")+');padding:2px 6px;border-radius:4px;font-size:10px;margin:2px;display:inline-block">'+h+(matched?" &rarr; "+MODS[mod].fields.find(function(f){return f.k===matched;}).l:"")+'</span>';}).join("");
+        document.getElementById("upResult").innerHTML=
+          '<div class="up-res"><b>'+rows.length+' rows found &middot; '+mappedCount+'/'+def.fields.length+' columns matched</b><br><div style="margin:6px 0">'+preview+'</div>'+
+          '<button class="imp-btn" id="btnImport">Import '+rows.length+' records</button></div>';
+        document.getElementById("btnImport").addEventListener("click",function(){
+          DB[mod]=DB[mod].concat(mapped);saveDB();
+          document.getElementById("upResult").innerHTML='<div class="up-res" style="color:var(--color-text-success)">'+rows.length+' records imported successfully.</div>';
+          render();
+        });
+      }catch(err){document.getElementById("upResult").innerHTML='<div class="up-res" style="color:var(--color-text-danger)">Error reading file: '+err.message+'</div>';}
+    };
+    reader.readAsArrayBuffer(f);
+    inp.value="";
+  });
+}
+
+function render(){
+  var nav=document.getElementById("nav");
+  nav.querySelectorAll(".nb").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-page")===state.page);});
+  var pg=state.page;
+  var html="";
+  if(pg==="dashboard")html=dashHTML();
+  else if(pg==="report")html=reportHTML();
+  else if(MODS[pg])html=modHTML(pg);
+  document.getElementById("main").innerHTML=html;
+  if(MODS[pg])bindMain(pg);
+}
+
+function init(){
+  document.getElementById("nav").innerHTML=NAV.map(function(item){
+    if(!item)return'<div class="sb-div"></div>';
+    var on=state.page===item.id?"on":"";
+    var tag=item.tag?'<span class="tag t'+item.tag+'">'+item.tag.toUpperCase()+'</span>':"";
+    return'<button class="nb '+on+'" data-page="'+item.id+'">'+item.label+tag+'</button>';
+  }).join("");
+  document.getElementById("nav").addEventListener("click",function(e){
+    var btn=e.target.closest("[data-page]");
+    if(btn){state.page=btn.getAttribute("data-page");state.showForm=false;state.editIdx=null;render();}
+  });
+  loadDB().then(function(){render();});
+}
+
+init();
+</script>
